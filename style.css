@@ -1,0 +1,259 @@
+@font-face {
+    font-family: cocogoose;
+    src: url(./cocogoose.ttf);
+}
+
+:root {
+    --bg: hsl(0 0 6);
+    --fg: hsl(0 0 100);
+}
+
+* {
+    font-family: cocogoose;
+    color: var(--fg);
+    font-size: 16px;
+}
+
+html,
+body {
+    padding: 0;
+    margin: 0;
+}
+
+body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    background-color: var(--bg);
+}
+
+#card {
+    display: grid;
+    grid-template-columns: repeat(7, 154px);
+    grid-template-rows: repeat(13, 100px);
+    padding: 16px;
+    gap: 16px;
+    background-color: var(--bg);
+    outline: solid 4px var(--fg);
+    margin: 4px;
+}
+
+#cardTitle {
+    grid-column: span 5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    text-transform: uppercase;
+}
+
+#cardAuthor {
+    grid-column: span 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+}
+
+.cardLabel {
+    display: flex;
+    align-items: center;
+    justify-content: start;
+    font-size: 1.25rem;
+}
+
+.cardLabel2 {
+    grid-column: span 2;
+    display: flex;
+    align-items: center;
+    justify-content: start;
+    font-size: 1.25rem;
+}
+
+[contenteditable="true"]:empty::before {
+    content: attr(data-placeholder);
+    display: block;
+    text-align: center;
+    opacity: .5;
+    pointer-events: none;
+}
+
+[contenteditable="true"] {
+    text-align: center;
+}
+
+#cardName,
+#cardGovernment,
+#cardFlag {
+    grid-column: span 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    outline: solid 2px var(--fg);
+    text-align: center;
+    padding: 16px;
+    gap: .5rem;
+}
+
+#cardName>div,
+#cardGovernment>div {
+    width: 100%;
+    font-size: inherit;
+}
+
+#cardFlag {
+    grid-row: span 2;
+    background-position: center;
+    background-size: cover;
+    cursor: pointer;
+}
+
+#cardFlag>div {
+    font-size: 1.25rem;
+    opacity: .5;
+}
+
+#cardConflicts {
+    grid-row: span 4;
+    grid-column: span 3;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    font-size: 1.75rem;
+}
+
+.conflictRow {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+}
+
+.conflictFlag {
+    display: block;
+    width: 6.75rem;
+    height: 4.5rem;
+    outline: solid 2px var(--fg);
+    background-color: var(--fg);
+    border-radius: .5rem;
+}
+
+.conflictBoxes {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: .25rem;
+    height: 3rem;
+    width: 100%;
+}
+
+.conflictBox {
+    display: block;
+    outline: solid 2px var(--fg);
+    outline-offset: -2px;
+    cursor: pointer;
+    height: 100%;
+    width: 100%;
+}
+
+.selected {
+    background-color: var(--fg);
+}
+
+#cardPolicies {
+    grid-row: span 8;
+    grid-column: span 4;
+    display: grid;
+    grid-template-rows: repeat(12, 1fr);
+    grid-template-columns: repeat(6, 1fr);
+    outline: solid 2px var(--fg);
+    background-color: var(--fg);
+    gap: 2px;
+}
+
+#cardPolicies>div {
+    background-color: var(--bg);
+}
+
+#cardBudget,
+#cardCompass {
+    grid-row: span 3;
+    grid-column: span 2;
+}
+
+#cardBudget {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+#budgetNotice {
+    font-size: 1rem;
+    text-align: center;
+}
+
+.budgetRow {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.budgetTitle {
+    font-size: 1rem;
+}
+
+.budgetBoxes {
+    display: flex;
+    flex-direction: row;
+    gap: .5rem;
+}
+
+.budgetBox {
+    height: 2rem;
+    width: 2rem;
+    outline: solid 2px var(--fg);
+    cursor: pointer;
+}
+
+#cardCompass {
+    display: grid;
+    grid-template-columns: repeat(6, 3rem);
+    grid-template-rows: repeat(6, 3rem);
+    gap: .25rem;
+    justify-content: center;
+}
+
+.compassBox {
+    width: 3rem;
+    height: 3rem;
+    margin: auto;
+    cursor: pointer;
+    outline: solid 2px var(--color);
+    outline-offset: -2px;
+}
+
+.authLeft {
+    --color: #f9baba;
+}
+
+.authRight {
+    --color: #92d9f8;
+}
+
+.libLeft {
+    --color: #c8e4bc;
+}
+
+.libRight {
+    --color: #f5f5a7;
+}
+
+.compassBoxSelected {
+    background-color: var(--color);
+}
