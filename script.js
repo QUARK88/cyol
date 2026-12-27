@@ -35,13 +35,47 @@ flagInput.type = "file"
 flagInput.accept = "image/*,.svg"
 flagInput.hidden = true
 document.body.append(flagInput)
+const POSITIONS = ["center", "start", "end"]
+let posIndex = 0
+let overflowAxis = "none"
+function applyFlagPosition() {
+    const mode = POSITIONS[posIndex]
+    const value = mode === "center" ? "50%" : mode === "start" ? "0%" : "100%"
+
+    if (overflowAxis === "x") {
+        flag.style.backgroundPosition = `${value} 50%`
+    } else if (overflowAxis === "y") {
+        flag.style.backgroundPosition = `50% ${value}`
+    } else {
+        flag.style.backgroundPosition = "50% 50%"
+    }
+}
+function detectOverflowAxis(url) {
+    const img = new Image()
+    img.onload = () => {
+        const boxRatio = flag.clientWidth / flag.clientHeight
+        const imgRatio = img.naturalWidth / img.naturalHeight
+        if (Math.abs(imgRatio - boxRatio) < 0.001) {
+            overflowAxis = "none"
+        } else {
+            overflowAxis = imgRatio > boxRatio ? "x" : "y"
+        }
+        posIndex = 0
+        applyFlagPosition()
+    }
+    img.src = url
+}
 function uploadFlag(file) {
     if (!file || (!file.type.startsWith("image/") && !file.name.endsWith(".svg"))) return
     const url = URL.createObjectURL(file)
     const previous = flag.dataset.url
     flag.style.backgroundImage = `url("${url}")`
+    flag.style.backgroundSize = "cover"
+    flag.style.backgroundRepeat = "no-repeat"
     flag.dataset.url = url
+    flag.dataset.hasFlag = "true"
     if (previous) URL.revokeObjectURL(previous)
+    detectOverflowAxis(url)
 }
 flag.addEventListener("click", () => flagInput.click())
 flagInput.addEventListener("change", () => {
@@ -56,6 +90,12 @@ flag.addEventListener("drop", event => {
     event.preventDefault()
     uploadFlag(event.dataTransfer.files[0])
     flag.innerText = ""
+})
+flag.addEventListener("contextmenu", event => {
+    if (flag.dataset.hasFlag !== "true") return
+    event.preventDefault()
+    posIndex = (posIndex + 1) % POSITIONS.length
+    applyFlagPosition()
 })
 const conflictRows = document.querySelectorAll(".conflictBoxes")
 conflictRows.forEach(row => {

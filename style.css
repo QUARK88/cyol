@@ -22,10 +22,12 @@ body {
 
 body {
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
     min-height: 100vh;
     background-color: var(--bg);
+    gap: 1rem;
 }
 
 #card {
@@ -180,6 +182,10 @@ body {
     background-color: var(--bg);
 }
 
+.policy {
+    cursor: pointer;
+}
+
 #cardBudget,
 #cardCompass {
     grid-row: span 3;
@@ -256,4 +262,15 @@ body {
 
 .compassBoxSelected {
     background-color: var(--color);
+}
+
+#export{
+    width: 1206px;
+    height: 4rem;
+    font-size: 2rem;
+    background-color: var(--bg);
+    outline: solid 4px var(--fg);
+    border: none;
+    margin: 4px;
+    cursor: pointer;
 }
