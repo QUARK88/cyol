@@ -88,15 +88,12 @@ rows.forEach(row => {
             const clickedLevel = index + 1
             const currentLevel = boxes.filter(b => b.classList.contains("selected")).length
             const targetLevel = clickedLevel === currentLevel ? 0 : clickedLevel
-
             const otherRowsSpent = getSpentPoints() - currentLevel
             const availableForRow = MAX_POINTS - otherRowsSpent
             const finalLevel = Math.min(targetLevel, availableForRow)
-
             boxes.forEach((b, i) => {
                 b.classList.toggle("selected", i < finalLevel)
             })
-
             updateNotice()
         })
     })
