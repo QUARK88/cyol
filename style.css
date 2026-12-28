@@ -63,6 +63,7 @@ body {
     align-items: center;
     justify-content: start;
     font-size: 1.25rem;
+    line-height: 1.75rem;
 }
 
 .cardLabel2 {
@@ -71,6 +72,7 @@ body {
     align-items: center;
     justify-content: start;
     font-size: 1.25rem;
+    line-height: 1.75rem;
 }
 
 [contenteditable="true"]:empty::before {
@@ -118,6 +120,10 @@ body {
     opacity: .5;
 }
 
+#conflictNotice {
+    grid-row: span 3;
+}
+
 #cardConflicts {
     grid-row: span 4;
     grid-column: span 3;
@@ -141,7 +147,6 @@ body {
     height: 4.5rem;
     outline: solid 2px var(--fg);
     background-color: var(--fg);
-    border-radius: .5rem;
 }
 
 .conflictBoxes {
@@ -167,8 +172,30 @@ body {
     background-color: var(--fg);
 }
 
+#policyNotice {
+    grid-column: span 4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 1.25rem;
+}
+
+#cardPoliciesTitles {
+    grid-row: span 7;
+    display: grid;
+    grid-template-rows: repeat(12, 1fr);
+}
+
+.cardPoliciesTitle {
+    display: flex;
+    align-items: center;
+    justify-content: start;
+    font-size: 1rem;
+}
+
 #cardPolicies {
-    grid-row: span 8;
+    grid-row: span 7;
     grid-column: span 4;
     display: grid;
     grid-template-rows: repeat(12, 1fr);
@@ -180,25 +207,37 @@ body {
 
 #cardPolicies>div {
     background-color: var(--bg);
+    font-size: .625rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: .5rem;
+    min-width: 0;
+    line-height: 1rem;
 }
 
 .policy {
     cursor: pointer;
 }
 
+.policySelected {
+    background-color: transparent !important;
+    color: var(--bg);
+}
+
 #cardBudget,
 #cardCompass {
     grid-row: span 3;
     grid-column: span 2;
-}
-
-#cardBudget {
     display: flex;
     flex-direction: column;
-    gap: 1.25rem;
+    justify-content: space-between;
 }
 
-#budgetNotice {
+#budgetNotice,
+#compassNotice {
+    width: 100%;
     font-size: 1rem;
     text-align: center;
 }
@@ -227,7 +266,7 @@ body {
     cursor: pointer;
 }
 
-#cardCompass {
+#cardCompassCompass {
     display: grid;
     grid-template-columns: repeat(6, 3rem);
     grid-template-rows: repeat(6, 3rem);
@@ -264,7 +303,7 @@ body {
     background-color: var(--color);
 }
 
-#export{
+#export {
     width: 1206px;
     height: 4rem;
     font-size: 2rem;

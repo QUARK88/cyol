@@ -110,8 +110,33 @@ conflictRows.forEach(row => {
         })
     })
 })
+const container = document.getElementById("cardPolicies")
+const policies = [...container.querySelectorAll(".policy")]
+const policyNotice = document.getElementById("policyNotice")
+const COLUMNS = 6
+function syncpolicyNoticeOpacity() {
+    const selectedCount = container.querySelectorAll(".policy.policySelected").length
+    policyNotice.style.opacity = selectedCount > 0 ? "0" : "1"
+}
+policies.forEach((policy, index) => {
+    policy.addEventListener("click", () => {
+        const row = Math.floor(index / COLUMNS)
+        const wasSelected = policy.classList.contains("policySelected")
+        policies.forEach((item, i) => {
+            if (Math.floor(i / COLUMNS) === row) {
+                item.classList.remove("policySelected")
+            }
+        })
+        if (!wasSelected) {
+            policy.classList.add("policySelected")
+        }
+        syncpolicyNoticeOpacity()
+    })
+})
+syncpolicyNoticeOpacity()
 const MAX_POINTS = 15
 const notice = document.getElementById("budgetNotice")
+const compassNotice = document.getElementById("compassNotice")
 const rows = document.querySelectorAll(".budgetRow")
 function getSpentPoints() {
     return document.querySelectorAll(".budgetBox.selected").length
@@ -120,6 +145,12 @@ function updateNotice() {
     const remaining = MAX_POINTS - getSpentPoints()
     const noun = remaining === 1 ? "square" : "squares"
     notice.textContent = `${remaining} ${noun} left to spend`
+    if (remaining <= 0) {
+        notice.style.opacity = 0
+    }
+    else {
+        notice.style.opacity = 1
+    }
 }
 rows.forEach(row => {
     const boxes = [...row.querySelectorAll(".budgetBox")]
@@ -146,6 +177,11 @@ compassBoxes.forEach(box => {
         compassBoxes.forEach(box => {
             box.classList.remove("compassBoxSelected")
         })
-        if (!wasSelected) box.classList.add("compassBoxSelected")
+        if (!wasSelected) {
+            box.classList.add("compassBoxSelected")
+            compassNotice.style.opacity = 0
+        } else {
+            compassNotice.style.opacity = 1
+        }
     })
 })

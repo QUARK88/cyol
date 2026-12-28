@@ -24,22 +24,22 @@
 
 <body>
     <div id="card">
-        <div id="cardTitle">Build your own country</div>
+        <div id="cardTitle">Build Your Own Country</div>
         <div id="cardAuthor">By Quark</div>
         <div class="cardLabel">Name:</div>
         <div id="cardName" data-placeholder="Click to edit"></div>
-        <div class="cardLabel">Position on current conflicts:</div>
+        <div class="cardLabel">Position on Current Conflicts:</div>
         <div id="cardConflicts">
             <div class="conflictRow">
                 <img class="conflictFlag" src="./images/flags/Arabs.svg" title="Arabs"></img>
                 <div class="conflictBoxes">
-                    <div class="conflictBox"></div>
-                    <div class="conflictBox"></div>
-                    <div class="conflictBox"></div>
-                    <div class="conflictBox"></div>
-                    <div class="conflictBox"></div>
-                    <div class="conflictBox"></div>
-                    <div class="conflictBox"></div>
+                    <div class="conflictBox" title="Full Support"></div>
+                    <div class="conflictBox" title="Critical Backing"></div>
+                    <div class="conflictBox" title="Slight Lean"></div>
+                    <div class="conflictBox" title="Neutral"></div>
+                    <div class="conflictBox" title="Slight Lean"></div>
+                    <div class="conflictBox" title="Critical Backing"></div>
+                    <div class="conflictBox" title="Full Support"></div>
                 </div>
                 <img class="conflictFlag" src="./images/flags/Israel.svg" title="Israel"></img>
             </div>
@@ -96,93 +96,105 @@
                 <img class="conflictFlag" src="./images/flags/International Jihad.svg" title="International Jihad"></img>
             </div>
         </div>
-        <div class="cardLabel">Form of government:</div>
+        <div class="cardLabel">Form of Government:</div>
         <div id="cardGovernment" data-placeholder="Click to edit"></div>
-        <div></div>
+        <div id="conflictNotice"></div>
         <div class="cardLabel">Flag:</div>
-        <div id="cardFlag">
+        <div id="cardFlag" title="If your flag is too big, right-click to re-center it">
             <div>Click or drag image</div>
         </div>
         <div></div>
-        <div></div>
-        <div></div>
         <div class="cardLabel">Policies:</div>
-        <div id="cardPolicies">
-            <div></div>
-            <div class="policy"></div>
-            <div class="policy"></div>
-            <div class="policy"></div>
-            <div class="policy"></div>
-            <div class="policy"></div>
-            <div></div>
-            <div class="policy"></div>
-            <div class="policy"></div>
-            <div class="policy"></div>
-            <div class="policy"></div>
-            <div class="policy"></div>
-            <div></div>
-            <div class="policy"></div>
-            <div class="policy"></div>
-            <div class="policy"></div>
-            <div class="policy"></div>
-            <div class="policy"></div>
-            <div></div>
-            <div class="policy"></div>
-            <div class="policy"></div>
-            <div class="policy"></div>
-            <div class="policy"></div>
-            <div class="policy"></div>
-            <div></div>
-            <div class="policy"></div>
-            <div class="policy"></div>
-            <div class="policy"></div>
-            <div class="policy"></div>
-            <div class="policy"></div>
-            <div></div>
-            <div class="policy"></div>
-            <div class="policy"></div>
-            <div class="policy"></div>
-            <div class="policy"></div>
-            <div class="policy"></div>
-            <div></div>
-            <div class="policy"></div>
-            <div class="policy"></div>
-            <div class="policy"></div>
-            <div class="policy"></div>
-            <div class="policy"></div>
-            <div></div>
-            <div class="policy"></div>
-            <div class="policy"></div>
-            <div class="policy"></div>
-            <div class="policy"></div>
-            <div class="policy"></div>
-            <div></div>
-            <div class="policy"></div>
-            <div class="policy"></div>
-            <div class="policy"></div>
-            <div class="policy"></div>
-            <div class="policy"></div>
-            <div></div>
-            <div class="policy"></div>
-            <div class="policy"></div>
-            <div class="policy"></div>
-            <div class="policy"></div>
-            <div class="policy"></div>
-            <div></div>
-            <div class="policy"></div>
-            <div class="policy"></div>
-            <div class="policy"></div>
-            <div class="policy"></div>
-            <div class="policy"></div>
-            <div></div>
-            <div class="policy"></div>
-            <div class="policy"></div>
-            <div class="policy"></div>
-            <div class="policy"></div>
-            <div class="policy"></div>
-        </div>
+        <div id="policyNotice">Click on your preferred policy for each group</div>
         <div class="cardLabel2">Budget:</div>
-        <div></div>
+        <div id="cardPoliciesTitles">
+            <div class="cardPoliciesTitle">Governance:</div>
+            <div class="cardPoliciesTitle">Power:</div>
+            <div class="cardPoliciesTitle">Citizenship:</div>
+            <div class="cardPoliciesTitle">Church:</div>
+            <div class="cardPoliciesTitle">Bureaucracy:</div>
+            <div class="cardPoliciesTitle">Army Model:</div>
+            <div class="cardPoliciesTitle">Economy:</div>
+            <div class="cardPoliciesTitle">Trade:</div>
+            <div class="cardPoliciesTitle">Labor:</div>
+            <div class="cardPoliciesTitle">Gender:</div>
+            <div class="cardPoliciesTitle">Speech:</div>
+            <div class="cardPoliciesTitle">Justice:</div>
+        </div>
+        <div id="cardPolicies">
+            <div class="policy">Monarchy</div>
+            <div class="policy">Theocracy</div>
+            <div class="policy">Presidential Republic</div>
+            <div class="policy">Parliamentary Republic</div>
+            <div class="policy">Corporate State</div>
+            <div class="policy">Council Republic</div>
+            <div class="policy">Autocracy</div>
+            <div class="policy">Oligarchy</div>
+            <div class="policy">Partial Franchise</div>
+            <div class="policy">Pluralistic Suffrage</div>
+            <div class="policy">Single-Party State</div>
+            <div class="policy">Anarchy</div>
+            <div class="policy">Clericalism</div>
+            <div class="policy">Official Religion</div>
+            <div class="policy">Confessionalism</div>
+            <div class="policy">Secularism</div>
+            <div class="policy">Laicism</div>
+            <div class="policy">State Atheism</div>
+            <div class="policy">Subjecthood</div>
+            <div class="policy">Ethnostate</div>
+            <div class="policy">National Supremacy</div>
+            <div class="policy">Racial Segregation</div>
+            <div class="policy">Cultural Exclusion</div>
+            <div class="policy">Multiculturalism</div>
+            <div class="policy">Hereditary</div>
+            <div class="policy">Military</div>
+            <div class="policy">Appointed</div>
+            <div class="policy">Nominated</div>
+            <div class="policy">Elected</div>
+            <div class="policy">Communal</div>
+            <div class="policy">Levied</div>
+            <div class="policy">Hired</div>
+            <div class="policy">Enlisted</div>
+            <div class="policy">Deputized</div>
+            <div class="policy">Conscripted</div>
+            <div class="policy">Delegated</div>
+            <div class="policy">Feudal</div>
+            <div class="policy">Agrarian</div>
+            <div class="policy">Interventionist</div>
+            <div class="policy">Laissez-faire</div>
+            <div class="policy">Commanded</div>
+            <div class="policy">Cooperative</div>
+            <div class="policy">Autarkic</div>
+            <div class="policy">Mercantile</div>
+            <div class="policy">Imperial</div>
+            <div class="policy">Strategic</div>
+            <div class="policy">Protected</div>
+            <div class="policy">Unrestricted</div>
+            <div class="policy">Apprenticeship</div>
+            <div class="policy">Union Busting</div>
+            <div class="policy">Strike Breaking</div>
+            <div class="policy">Organization</div>
+            <div class="policy">Incorporation</div>
+            <div class="policy">Revolution</div>
+            <div class="policy">Guardianship</div>
+            <div class="policy">Subordination</div>
+            <div class="policy">Legal Equality</div>
+            <div class="policy">Work Equality</div>
+            <div class="policy">Civic Equality</div>
+            <div class="policy">Affirmation</div>
+            <div class="policy">Outlawed</div>
+            <div class="policy">Licensed</div>
+            <div class="policy">Curtailed</div>
+            <div class="policy">Regulated</div>
+            <div class="policy">Guaranteed</div>
+            <div class="policy">Unfettered</div>
+            <div class="policy">Retribution</div>
+            <div class="policy">Incapacitation</div>
+            <div class="policy">Deterrence</div>
+            <div class="policy">Rehabilitation</div>
+            <div class="policy">Restoration</div>
+            <div class="policy">Prevention</div>
+        </div>
         <div id="cardBudget">
             <div id="budgetNotice">15 squares left to spend</div>
             <div class="budgetRow">
@@ -246,50 +258,52 @@
                 </div>
             </div>
         </div>
-        <div></div>
-        <div class="cardLabel2">Compass position:</div>
-        <div></div>
+        <div class="cardLabel2">Political Compass:</div>
         <div id="cardCompass">
-            <div class="compassBox authLeft"></div>
-            <div class="compassBox authLeft"></div>
-            <div class="compassBox authLeft"></div>
-            <div class="compassBox authRight"></div>
-            <div class="compassBox authRight"></div>
-            <div class="compassBox authRight"></div>
-            <div class="compassBox authLeft"></div>
-            <div class="compassBox authLeft"></div>
-            <div class="compassBox authLeft"></div>
-            <div class="compassBox authRight"></div>
-            <div class="compassBox authRight"></div>
-            <div class="compassBox authRight"></div>
-            <div class="compassBox authLeft"></div>
-            <div class="compassBox authLeft"></div>
-            <div class="compassBox authLeft"></div>
-            <div class="compassBox authRight"></div>
-            <div class="compassBox authRight"></div>
-            <div class="compassBox authRight"></div>
-            <div class="compassBox libLeft"></div>
-            <div class="compassBox libLeft"></div>
-            <div class="compassBox libLeft"></div>
-            <div class="compassBox libRight"></div>
-            <div class="compassBox libRight"></div>
-            <div class="compassBox libRight"></div>
-            <div class="compassBox libLeft"></div>
-            <div class="compassBox libLeft"></div>
-            <div class="compassBox libLeft"></div>
-            <div class="compassBox libRight"></div>
-            <div class="compassBox libRight"></div>
-            <div class="compassBox libRight"></div>
-            <div class="compassBox libLeft"></div>
-            <div class="compassBox libLeft"></div>
-            <div class="compassBox libLeft"></div>
-            <div class="compassBox libRight"></div>
-            <div class="compassBox libRight"></div>
-            <div class="compassBox libRight"></div>
+            <div id="compassNotice">Click on your position</div>
+            <div id="cardCompassCompass">
+                <div class="compassBox authLeft"></div>
+                <div class="compassBox authLeft"></div>
+                <div class="compassBox authLeft"></div>
+                <div class="compassBox authRight"></div>
+                <div class="compassBox authRight"></div>
+                <div class="compassBox authRight"></div>
+                <div class="compassBox authLeft"></div>
+                <div class="compassBox authLeft"></div>
+                <div class="compassBox authLeft"></div>
+                <div class="compassBox authRight"></div>
+                <div class="compassBox authRight"></div>
+                <div class="compassBox authRight"></div>
+                <div class="compassBox authLeft"></div>
+                <div class="compassBox authLeft"></div>
+                <div class="compassBox authLeft"></div>
+                <div class="compassBox authRight"></div>
+                <div class="compassBox authRight"></div>
+                <div class="compassBox authRight"></div>
+                <div class="compassBox libLeft"></div>
+                <div class="compassBox libLeft"></div>
+                <div class="compassBox libLeft"></div>
+                <div class="compassBox libRight"></div>
+                <div class="compassBox libRight"></div>
+                <div class="compassBox libRight"></div>
+                <div class="compassBox libLeft"></div>
+                <div class="compassBox libLeft"></div>
+                <div class="compassBox libLeft"></div>
+                <div class="compassBox libRight"></div>
+                <div class="compassBox libRight"></div>
+                <div class="compassBox libRight"></div>
+                <div class="compassBox libLeft"></div>
+                <div class="compassBox libLeft"></div>
+                <div class="compassBox libLeft"></div>
+                <div class="compassBox libRight"></div>
+                <div class="compassBox libRight"></div>
+                <div class="compassBox libRight"></div>
+            </div>
         </div>
     </div>
     <button id="export" type="button">Export as PNG file</button>
 </body>
 <script src="./script.js"></script>
 <script src="./export.js" type="module"></script>
+
 </html>
