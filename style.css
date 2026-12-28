@@ -44,6 +44,7 @@ body {
     outline: solid 4px var(--fg);
     margin: .25rem;
     flex-shrink: 0;
+    box-sizing: border-box;
 }
 
 #cardTitle {
