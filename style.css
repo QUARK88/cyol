@@ -89,7 +89,7 @@ body {
   content: attr(data-placeholder);
   color: var(--fg);
   opacity: .5;
-  pointer-events: none; /* Allows clicking directly into the box */
+  pointer-events: none;
 }
 
 
