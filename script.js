@@ -1,6 +1,6 @@
 for (const id of ["cardName", "cardGovernment"]) {
     const el = document.getElementById(id)
-    el.contentEditable = true
+    el.contentEditable = "plaintext-only"
     el.spellcheck = false
     el.addEventListener("focus", () => {
         if (el.textContent.trim() === "") {

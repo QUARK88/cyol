@@ -81,17 +81,17 @@ body {
     line-height: 1.75rem;
 }
 
-[contenteditable="true"]:empty::before {
-    content: attr(data-placeholder);
-    display: block;
-    text-align: center;
-    opacity: .5;
-    pointer-events: none;
-}
-
 [contenteditable="true"] {
     text-align: center;
 }
+
+[contenteditable][data-placeholder]:empty::before {
+  content: attr(data-placeholder);
+  color: var(--fg);
+  opacity: .5;
+  pointer-events: none; /* Allows clicking directly into the box */
+}
+
 
 #cardName,
 #cardGovernment,
