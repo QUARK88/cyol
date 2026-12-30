@@ -112,7 +112,7 @@ conflictRows.forEach(row => {
 })
 const container = document.getElementById("cardPolicies")
 const policies = [...container.querySelectorAll(".policy")]
-const policyNotice = document.getElementById("policyNotice")
+const policyNotice = document.getElementById("cardPolicyNotice")
 const COLUMNS = 6
 function syncpolicyNoticeOpacity() {
     const selectedCount = container.querySelectorAll(".policy.policySelected").length
